@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EthioTech | Buy & Sell Phones in Ethiopia</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #172033;
+}
+
+/* NAVBAR */
+
+header {
+    background: #071d35;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #16d6a0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #16d6a0;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #071d35, #104c65);
+    color: white;
+    padding: 90px 7%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #16d6a0;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #d4e1ed;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.search-box button {
+    background: #13bd91;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* GENERAL SECTION */
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 35px;
+}
+
+/* BENEFITS */
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: -25px;
+}
+
+.benefit {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.benefit h3 {
+    margin: 15px 0;
+}
+
+.benefit p {
+    color: #777;
+    font-size: 14px;
+}
+
+.icon {
+    font-size: 35px;
+}
+
+/* PHONE CARDS */
+
+.phones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.phone-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px #00000008;
+    transition: 0.3s;
+}
+
+.phone-card:hover {
+    transform: translateY(-5px);
+}
+
+.phone-image {
+    font-size: 75px;
+    padding: 20px;
+    background: #f0f5f7;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.phone-card h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #0aa77b;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.phone-card button {
+    background: #071d35;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* SELL FORM */
+
+.sell-section {
+    background: #eaf4f3;
+}
+
+.sell-container {
+    background: white;
+    max-width: 650px;
+    padding: 35px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #0000000c;
+}
+
+.sell-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #0ab88b;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.main-btn:hover {
+    background: #079b75;
+}
+
+/* PRICE RESULT */
+
+#result {
+    display: none;
+    background: #e5fff5;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+#result h2 {
+    color: #079b75;
+    font-size: 30px;
+    margin: 10px;
+}
+
+/* PAYMENT */
+
+.payment {
+    background: #f7f9fb;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.payment-option {
+    padding: 15px;
+    background: white;
+    border: 1px solid #ddd;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.payment-option input {
+    margin-right: 10px;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.step {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.step-number {
+    background: #0ab88b;
+    color: white;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: auto auto 15px;
+    font-size: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #071d35;
+    color: white;
+    padding: 50px 7%;
+    text-align: center;
+}
+
+footer p {
+    color: #b9c8d8;
+    margin-top: 15px;
+}
+
+footer a {
+    color: #16d6a0;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+    .phones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .phones {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">EthioTech 🇪🇹</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#phones">Phones</a>
+        <a href="#sell">Sell Your Phone</a>
+        <a href="#how">How It Works</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <h1>Sell Your Phone.<br>
+    Get The <span>Best Price.</span></h1>
+
+    <p>
+        Ethiopia's smart marketplace for buying and selling
+        used smartphones.
+    </p>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search iPhone, Samsung, Tecno..."
+        >
+
+        <button onclick="searchPhones()">Search</button>
+
+    </div>
+
+</div>
+
+
+<!-- BENEFITS -->
+
+<section>
+
+    <div class="benefits">
+
+        <div class="benefit">
+            <div class="icon">💰</div>
+            <h3>Best Prices</h3>
+            <p>Get competitive estimated prices for your phone.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="icon">🔒</div>
+            <h3>Secure Payments</h3>
+            <p>Choose supported Ethiopian payment methods.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="icon">⚡</div>
+            <h3>Fast Process</h3>
+            <p>Find your phone and request a trade-in easily.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- POPULAR PHONES -->
+
+<section id="phones">
+
+    <h2 class="section-title">Popular Smartphones</h2>
+
+    <p class="section-description">
+        Explore popular phones and their estimated prices.
+    </p>
+
+    <div class="phones" id="phoneList">
+
+        <div class="phone-card" data-name="iphone 13">
+
+            <div class="phone-image">📱</div>
+
+            <h3>iPhone 13</h3>
+
+            <p>Apple Smartphone</p>
+
+            <div class="price">ETB 35,000</div>
+
+            <button onclick="selectPhone('iPhone 13')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+
+        <div class="phone-card" data-name="iphone 14">
+
+            <div class="phone-image">📱</div>
+
+            <h3>iPhone 14</h3>
+
+            <p>Apple Smartphone</p>
+
+            <div class="price">ETB 45,000</div>
+
+            <button onclick="selectPhone('iPhone 14')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+
+        <div class="phone-card" data-name="samsung s23">
+
+            <div class="phone-image">📱</div>
+
+            <h3>Samsung S23</h3>
+
+            <p>Samsung Smartphone</p>
+
+            <div class="price">ETB 38,000</div>
+
+            <button onclick="selectPhone('Samsung S23')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+
+        <div class="phone-card" data-name="samsung s24">
+
+            <div class="phone-image">📱</div>
+
+            <h3>Samsung S24</h3>
+
+            <p>Samsung Smartphone</p>
+
+            <div class="price">ETB 55,000</div>
+
+            <button onclick="selectPhone('Samsung S24')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+
+        <div class="phone-card" data-name="iphone 15">
+
+            <div class="phone-image">📱</div>
+
+            <h3>iPhone 15</h3>
+
+            <p>Apple Smartphone</p>
+
+            <div class="price">ETB 60,000</div>
+
+            <button onclick="selectPhone('iPhone 15')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+
+        <div class="phone-card" data-name="tecno spark 20">
+
+            <div class="phone-image">📱</div>
+
+            <h3>Tecno Spark 20</h3>
+
+            <p>Tecno Smartphone</p>
+
+            <div class="price">ETB 12,000</div>
+
+            <button onclick="selectPhone('Tecno Spark 20')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+
+        <div class="phone-card" data-name="redmi note 13">
+
+            <div class="phone-card">📱</div>
+
+            <img src="xiaomi.jpeg" alt="">
+
+            <h3>Redmi Note 13</h3>
+
+            <p>Xiaomi Smartphone</p>
+
+            <div class="price">ETB 18,000</div>
+
+            <button onclick="selectPhone('Redmi Note 13')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+
+        <div class="phone-card" data-name="iphone 16">
+
+            <div class="phone-image">📱</div>
+
+            <h3>iPhone 16</h3>
+
+
+            <p>Apple Smartphone</p>
+
+            <div class="price">ETB 85,000</div>
+
+            <button onclick="selectPhone('iPhone 16')">
+                Sell This Phone
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SELL YOUR PHONE -->
+
+<section class="sell-section" id="sell">
+
+    <div class="sell-container">
+
+        <h2>💰 Sell Your Phone</h2>
+
+        <div class="form-group">
+
+            <label>Phone Model</label>
+
+            <input
+                type="text"
+                id="model"
+                placeholder="Example: iPhone 13"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Phone Condition</label>
+
+            <select id="condition">
+
+                <option value="1">Excellent - Like New</option>
+
+                <option value="0.85">Good - Minor Scratches</option>
+
+                <option value="0.65">Fair - Visible Damage</option>
+
+                <option value="0.35">Broken - Needs Repair</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Storage Capacity</label>
+
+            <select id="storage">
+
+                <option value="0">64GB</option>
+
+                <option value="3000">128GB</option>
+
+                <option value="6000">256GB</option>
+
+                <option value="10000">512GB</option>
+
+            </select>
+
+        </div>
+
+
+        <button class="main-btn" onclick="calculatePrice()">
+
+            Calculate My Phone Value
+
+        </button>
+
+
+        <div id="result">
+
+            <p>Your Estimated Phone Value</p>
+
+            <h2 id="priceResult"></h2>
+
+            <button class="main-btn" onclick="showPayment()">
+
+                Continue
+
+            </button>
+
+        </div>
+
+
+        <!-- PAYMENT FORM -->
+
+        <div id="paymentForm" style="display:none">
+
+            <hr style="margin:25px 0">
+
+            <h2>Payment Details</h2>
+
+            <div class="form-group">
+
+                <label>Your Full Name</label>
+
+                <input type="text" id="customerName"
+                placeholder="Enter your name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input type="number" id="customerPhone"
+                placeholder="09XXXXXXXX">
+
+            </div>
+
+
+            <div class="payment">
+
+                <h3>Select Your Payment Method</h3><br>
+
+                <label class="payment-option">
+
+                    <input type="radio"
+                    name="payment"
+                    value="Telebirr"
+                    checked>
+
+                    📱 Telebirr
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input type="radio"
+                    name="payment"
+                    value="EthioBank">
+
+                    🏦 EthioBank
+
+                </label>
+
+            </div>
+
+            <br>
+
+            <button class="main-btn" onclick="submitOrder()">
+
+                Submit Sell Request
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section id="how">
+
+    <h2 class="section-title">How EthioTech Works</h2>
+
+    <p class="section-description">
+        Sell your phone in four simple steps.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-number">1</div>
+
+            <h3>Find Your Phone</h3>
+
+            <p>Select your smartphone model.</p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">2</div>
+
+            <h3>Check Price</h3>
+
+            <p>Choose the condition and get an estimate.</p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">3</div>
+
+            <h3>Submit Request</h3>
+
+            <p>Enter your contact and payment information.</p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">4</div>
+
+            <h3>Get Paid</h3>
+
+            <p>Receive payment after inspection and approval.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">EthioTech 🇪🇹</div>
+
+    <p>Buy Smart. Sell Smart. Stay Connected.</p>
+
+    <p>Serving customers across Ethiopia.</p>
+
+    <p>Payment: Telebirr | EthioBank</p>
+
+    <br>
+
+    <p>© 2026 EthioTech. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+/* PHONE DATABASE */
+
+const phonePrices = {
+
+    "iphone 13": 35000,
+    "iphone 14": 45000,
+    "iphone 15": 60000,
+    "iphone 16": 85000,
+    "samsung s23": 38000,
+    "samsung s24": 55000,
+    "tecno spark 20": 12000,
+    "redmi note 13": 18000
+
+};
+
+/* SELECT PHONE */
+
+function selectPhone(phone) {
+
+    document.getElementById("model").value = phone;
+
+    document.getElementById("sell").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+/* SEARCH PHONES */
+
+function searchPhones() {
+
+    let search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".phone-card");
+
+    cards.forEach(card => {
+
+        let name = card.dataset.name;
+
+        card.style.display =
+            name.includes(search) ? "block" : "none";
+
+    });
+
+}
+
+
+/* PRICE CALCULATOR */
+
+let finalPrice = 0;
+
+function calculatePrice() {
+
+    let model = document
+        .getElementById("model")
+        .value.toLowerCase()
+        .trim();
+
+    let condition = parseFloat(
+        document.getElementById("condition").value
+    );
+
+    let storage = parseInt(
+        document.getElementById("storage").value
+    );
+
+    if (!phonePrices[model]) {
+
+        alert("Phone model not found. Please enter a supported model.");
+
+        return;
+
+    }
+
+    let basePrice = phonePrices[model];
+
+    finalPrice = Math.round(
+        (basePrice + storage) * condition
+    );
+
+    document.getElementById("priceResult").innerText =
+        "ETB " + finalPrice.toLocaleString("en-US");
+
+    document.getElementById("result").style.display = "block";
+
+}
+
+
+/* SHOW PAYMENT */
+
+function showPayment() {
+
+    document.getElementById("paymentForm").style.display = "block";
+
+    document.getElementById("paymentForm").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* SUBMIT SELL REQUEST */
+
+function submitOrder() {
+
+    let name = document.getElementById("customerName").value;
+
+    let phone = document.getElementById("customerPhone").value;
+
+    let model = document.getElementById("model").value;
+
+    let payment = document.querySelector(
+        'input[name="payment"]:checked'
+    ).value;
+
+    if (!name || !phone) {
+
+        alert("Please complete all required fields.");
+
+        return;
+
+    }
+
+    let order = {
+
+        customer: name,
+
+        phone: phone,
+
+        model: model,
+
+        price: finalPrice,
+
+        payment: payment,
+
+        date: new Date().toLocaleString()
+
+    };
+
+    // Save demo order in browser
+
+    let orders = JSON.parse(
+        localStorage.getItem("ethiotechOrders") || "[]"
+    );
+
+    orders.push(order);
+
+    localStorage.setItem(
+        "ethiotechOrders",
+        JSON.stringify(orders)
+    );
+
+    alert(
+        "Your sell request has been submitted! " +
+        "EthioTech will contact you to arrange inspection and payment."
+    );
+
+    console.log("New order:", order);
+}
+</script>
+
+</body>
+</html>
